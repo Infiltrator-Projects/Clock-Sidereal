@@ -1,42 +1,19 @@
-# Local Sidereal Clock — computational and historical model
+# Reading the Local Sidereal Clock
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `sidereal` |
-| Resource kind | `clock` |
-| Canonical compiled name | `Local Sidereal Clock.so` |
-| Intended installation | `/System/Resources/Clocks/Local Sidereal Clock.so` |
+The display is a 24-hour angular coordinate, labelled LST. One complete cycle takes approximately 23 hours 56 minutes of ordinary time. A longitude of 15 degrees east adds one sidereal hour to Greenwich mean sidereal time.
 
-## Maintained model
+At the model's J2000 reference instant, 1 January 2000 at 12:00 UTC, Greenwich reads approximately 18:41:50 LST. At longitude 15 degrees east the same model reads 19:41:50 LST. These are calculated reference values, not observations.
 
-Local mean sidereal time from a compact J2000 formula, dependent on finite longitude.
+## Calculation
 
-## Historical scope / fidelity limitation
+Form JD = 2440587.5 + Unix microseconds / 86400000000. For D = JD - 2451545.0, compute Greenwich mean sidereal hours = 18.697374558 + 24.06570982441908 × D. Add east-positive longitude / 15, wrap modulo 24 and floor displayed fields. For scheduling, divide the remaining sidereal seconds by the sidereal-to-civil rate before rounding milliseconds upward.
 
-**Implemented interpretation:** Astronomical local sidereal time.
+## Limits
 
-**Fidelity boundary:** An approximation, not a high-precision IAU ephemeris.
+The compact J2000 model uses the Unix-based UTC coordinate without DUT1, full IAU precession/nutation, Earth-orientation or site-specific observing corrections. Longitude must be finite within -180 to +180 degrees. Absent longitude means unavailable, not Greenwich. Latitude is not used.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+## Background
 
-## Observable behaviour
+Sidereal time is an established astronomical coordinate for relating celestial objects to local meridian transit. Mean sidereal time differs from apparent sidereal time, which includes additional corrections.
 
-The clock owns both its notation and next-visible-tick scheduling. Its output needs valid geographic coordinates; missing/invalid coordinates are unavailable, not an implicit Greenwich location. Elapsed-duration calculations in Common do not provide a fallback absolute clock-face implementation.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
