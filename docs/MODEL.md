@@ -1,19 +1,7 @@
-# Reading the Local Sidereal Clock
+# Local Sidereal Clock · model
 
-The display is a 24-hour angular coordinate, labelled LST. One complete cycle takes approximately 23 hours 56 minutes of ordinary time. A longitude of 15 degrees east adds one sidereal hour to Greenwich mean sidereal time.
+[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
 
-At the model's J2000 reference instant, 1 January 2000 at 12:00 UTC, Greenwich reads approximately 18:41:50 LST. At longitude 15 degrees east the same model reads 19:41:50 LST. These are calculated reference values, not observations.
+Sidereal time describes orientation relative to the celestial reference frame. Local mean sidereal time is the right ascension on the meridian in the mean equinox convention. Apparent sidereal time additionally accounts for nutation. A sidereal rotation takes about 23 h 56 min of nominal solar time.
 
-## Calculation
-
-Form JD = 2440587.5 + Unix microseconds / 86400000000. For D = JD - 2451545.0, compute Greenwich mean sidereal hours = 18.697374558 + 24.06570982441908 × D. Add east-positive longitude / 15, wrap modulo 24 and floor displayed fields. For scheduling, divide the remaining sidereal seconds by the sidereal-to-civil rate before rounding milliseconds upward.
-
-## Limits
-
-The compact J2000 model uses the Unix-based UTC coordinate without DUT1, full IAU precession/nutation, Earth-orientation or site-specific observing corrections. Longitude must be finite within -180 to +180 degrees. Absent longitude means unavailable, not Greenwich. Latitude is not used.
-
-## Background
-
-Sidereal time is an established astronomical coordinate for relating celestial objects to local meridian transit. Mean sidereal time differs from apparent sidereal time, which includes additional corrections.
-
-The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
+Set d=U/D−10957.5 days and H=18.697374558+24.06570982441908d+longitude/15 hours. Wrap H modulo 24 and floor 3600H for the fine display. For stability split d into whole and partial days. Discard the integer number of 24-hour rotations. Accumulate the excess 0.06570982441908 using integer units of 10⁻¹⁴ hours and modular reduction before adding the fraction. Divide the remaining angular seconds to the next visible unit by 24.06570982441908/24 before rounding up to milliseconds.
