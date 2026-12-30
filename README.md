@@ -4,6 +4,7 @@ Sidereal time describes orientation relative to the celestial reference frame. L
 
 The InfiltratorOS clock resource `sidereal` implements the rules in the [Local Sidereal Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
+- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=12) from page 12
 - [Source history](SOURCE.md)
 
 ## Build and verify
