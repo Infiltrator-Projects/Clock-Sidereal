@@ -2,11 +2,8 @@
 
 Sidereal time describes orientation relative to the celestial reference frame. Local mean sidereal time is the right ascension on the meridian in the mean equinox convention. Apparent sidereal time additionally accounts for nutation. A sidereal rotation takes about 23 h 56 min of nominal solar time.
 
-The InfiltratorOS clock resource `sidereal` implements the [Local Sidereal Clock reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
+The InfiltratorOS clock resource `sidereal` implements the rules in the [Local Sidereal Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
-- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
-- [Feature and evidence register](docs/reference/COVERAGE.md)
-- [Illustrated reading guide](docs/GUIDE.pdf)
 - [Source history](SOURCE.md)
 
 ## Build and verify
