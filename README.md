@@ -23,3 +23,7 @@ The portable resource is `build/Local Sidereal Clock.so`. Use `make deb` in a cl
 ## Model boundary
 
 This is a compact linear approximation with a UTC-like input. It does not supply DUT1, TT, nutation or a full precession model. Treat its epoch as a numerical reference, distinct from a rigorous TT definition of J2000. A sky pointing calculation needs its own precision assessment.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Clocks/Local Sidereal.so` and `/System/Resources/Manuals/Clocks/Local Sidereal.pdf`. The package identifier remains `clock-sidereal`.
